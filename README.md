@@ -26,37 +26,35 @@ This project addresses these issues by:
 
 
 ## Key Features
-🔐 Hybrid encryption design
-🔄 Stream-based file encryption
-🔑 Abstracted key management layer
-📦 Encrypted file packaging
-🧪 Unit-tested cryptographic components
-💻 Command Line Interface (CLI)
-🖥️ Graphical User Interface (GUI)
-🧩 Modular and extensible architecture
+🔐 Hybrid encryption design     
+🔄 Stream-based file encryption     
+🔑 Abstracted key management layer     
+📦 Encrypted file packaging     
+🧪 Unit-tested cryptographic components     
+💻 Command Line Interface (CLI)     
+🖥️ Graphical User Interface (GUI)     
+🧩 Modular and extensible architecture 
 
 
 ## Project Structure
-Hybrid-Encryption/
-├── src/
-│   ├── __init__.py          # Marks src as a Python package
-│   ├── crypto_lib.py        # Cryptographic primitives
-│   ├── key_mgmt.py          # Key generation & handling
-│   ├── stream_encrypt.py    # Stream-based encryption logic
-│   ├── packer.py            # Packaging encrypted data
-│   ├── cli.py               # Command-line interface
-│   └── gui_app.py           # Graphical user interface
-│
-├── tests/
-│   ├── test_crypto_lib.py
-│   ├── test_key_mgmt.py
-│   ├── test_stream_encrypt.py
-│   ├── test_packer.py
-│   └── run_all_tests.py
-│
-├── requirements.txt
-├── LICENSE
-└── README.md
+    Hybrid-Encryption/
+    ├── src/
+    │   ├── __init__.py
+    │   ├── crypto_lib.py
+    │   ├── key_mgmt.py
+    │   ├── stream_encrypt.py
+    │   ├── packer.py
+    │   ├── cli.py
+    │   └── gui_app.py
+    ├── tests/
+    │   ├── test_crypto_lib.py
+    │   ├── test_key_mgmt.py
+    │   ├── test_stream_encrypt.py
+    │   ├── test_packer.py
+    │   └── run_all_tests.py
+    ├── requirements.txt
+    ├── LICENSE
+    └── README.md
 
 
 ## Hybrid Encryption Design
@@ -67,16 +65,16 @@ The system follows a hybrid encryption model, where:
 
 
 ## High-Level Architecture
-Input File
-   ↓
-Stream-Based Symmetric Encryption
-   ↓
-Key Management Layer
-   ↓
-Encrypted Data Packaging
-   ↓
-Encrypted Output File
-
+Input File     
+        ↓      
+Stream-Based Symmetric Encryption     
+        ↓      
+Key Management Layer      
+        ↓      
+Encrypted Data Packaging      
+        ↓      
+Encrypted Output File      
+<pre>
 ┌─────────────┐     ┌─────────────────────┐     ┌─────────────────┐
 │ Input File  │────▶│ Stream Encryption   │────▶│ Package Data    │
 └─────────────┘     │ (AES-GCM/ChaCha20)  │     │ with Metadata   │
@@ -85,6 +83,7 @@ Encrypted Output File
                     ┌──────▼──────┐             ┌──────▼──────┐
                     │ Key Manager │             │ Output File │
                     └─────────────┘             └─────────────┘
+</pre>
 
 ## Cryptographic Design Notes
 - Stream-based encryption is used to support large files without loading them entirely into memory
@@ -97,7 +96,7 @@ Encrypted Output File
 pip install -r requirements.txt
 
 ## CLI Usage
-python -m src.cli encrypt <input_file> <output_file>
+python -m src.cli encrypt <input_file> <output_file>     
 python -m src.cli decrypt <input_file> <output_file>
 
 ## GUI Usage
@@ -111,46 +110,47 @@ python tests/run_all_tests.py
 
 
 ## How to Run?
+
 0️⃣ Prerequisites
 - Python 3.9 or higher
 - pip installed
 
-1️⃣ Clone the Repository
-git clone https://github.com/YOUR_USERNAME/hybrid-encryption.git
+1️⃣ Clone the Repository    
+git clone https://github.com/Shriyans2414/hybrid-encryption.git    
 cd hybrid-encryption
 
-2️⃣ Create a Virtual Environment and Activate
-python -m venv venv
+2️⃣ Create a Virtual Environment and Activate     
+python -m venv venv     
 source venv/bin/activate
 
-3️⃣ Install Dependencies
-pip install --upgrade pip
-pip install -r requirements.txt
-- Verify installation:
+3️⃣ Install Dependencies     
+pip install --upgrade pip      
+pip install -r requirements.txt      
+- Verify installation:      
 python -c "import cryptography; print(cryptography.__version__)"
 
-4️⃣ Ensure src Is a Python Package
-- Confirm this file exists:
-src/__init__.py
-- (If not, create it once:)
-touch src/__init__.py
+4️⃣ Ensure src Is a Python Package      
+- Confirm this file exists:      
+src/__init__.py     
+- (If not, create it once:)      
+touch src/__init__.py       
 
-5️⃣ Run the Command Line Interface (CLI)
-- From the project root:
-export PYTHONPATH=.
-python -m src.cli encrypt <input_file> <output_file>
-python -m src.cli decrypt <input_file> <output_file>
+5️⃣ Run the Command Line Interface (CLI)     
+- From the project root:       
+export PYTHONPATH=.       
+python -m src.cli encrypt <input_file> <output_file>     
+python -m src.cli decrypt <input_file> <output_file>      
 
-Example:
-python -m src.cli encrypt sample.txt sample.enc
-python -m src.cli decrypt sample.enc output.txt
+Example:       
+python -m src.cli encrypt sample.txt sample.enc     
+python -m src.cli decrypt sample.enc output.txt       
 
-6️⃣ Run the Graphical User Interface (GUI)
-export PYTHONPATH=.
-python -m src.gui_app
+6️⃣ Run the Graphical User Interface (GUI)      
+export PYTHONPATH=.        
+python -m src.gui_app      
 
-7️⃣ Run Tests
-python tests/run_all_tests.py
+7️⃣ Run Tests      
+python tests/run_all_tests.py.      
 
 
 ## Limitations
