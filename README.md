@@ -9,6 +9,36 @@ A Modular Hybrid File Encryption System with Streaming Support, CLI, and GUI
 
 ⚠️ This project is intended for educational and engineering demonstration purposes. It is not claimed to be production-grade cryptography.
 
+## Cryptographic Design
+
+This project implements a **hybrid encryption system**, similar in principle to TLS and PGP.
+
+### Algorithms Used
+- **Symmetric Encryption:** AES-256-GCM  
+  - Used for encrypting file data
+  - Provides confidentiality + integrity (authenticated encryption)
+- **Asymmetric Encryption:** RSA-OAEP (2048-bit)
+  - Used to encrypt the symmetric session key
+- **Randomness Source:** os.urandom()
+- **Key Derivation / Hashing:** SHA-256
+
+### Why Hybrid Encryption?
+- Asymmetric encryption is slow for large data
+- Symmetric encryption is fast but requires secure key exchange
+- Hybrid encryption combines the best of both worlds
+
+## Threat Model
+
+### Protects Against
+- Unauthorized access to encrypted files
+- Passive attackers reading encrypted content
+- Tampering with encrypted data (detected via authentication tag)
+
+### Does NOT Protect Against
+- Compromised endpoints
+- Malware or keyloggers on the system
+- Stolen private keys
+
 
 ## Problem Statement
 
