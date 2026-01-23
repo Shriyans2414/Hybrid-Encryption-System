@@ -22,6 +22,8 @@ GCM_NONCE_SIZE = 12              # 96-bit nonce (recommended for GCM)
 GCM_TAG_SIZE = 16                # 128-bit tag
 PBKDF2_SALT_SIZE = 16            # salt for PBKDF2
 PBKDF2_ITERATIONS = 200_000      # recommended baseline
+RSA_WRAPPED_KEY_SIZE = RSA_KEY_SIZE // 8
+PRIVATE_KEY_AAD = b"HybridEncryption:v2:PBKDF2+AESGCM"
 
 # ---------------------------
 # RSA key generation & PEM I/O
@@ -97,7 +99,7 @@ def protect_private_key_with_password(priv_pem: bytes, password: bytes,
     # Encrypt with AES-GCM
     aesgcm = AESGCM(key)
     nonce = os.urandom(GCM_NONCE_SIZE)
-    ciphertext = aesgcm.encrypt(nonce, priv_pem, None)  # includes 16-byte tag appended
+    ciphertext = aesgcm.encrypt(nonce, priv_pem, PRIVATE_KEY_AAD)
 
     # Build blob
     blob = bytearray()
@@ -144,7 +146,7 @@ def unprotect_private_key_blob(blob: bytes, password: bytes) -> bytes:
     # Decrypt with AES-GCM
     aesgcm = AESGCM(key)
     try:
-        priv_pem = aesgcm.decrypt(nonce, ciphertext, None)
+        priv_pem = aesgcm.decrypt(nonce, ciphertext, PRIVATE_KEY_AAD)
     except InvalidTag as e:
         raise InvalidTag("Failed to decrypt private key blob (wrong password or corrupted data)") from e
 

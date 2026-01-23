@@ -35,13 +35,11 @@ def _atomic_rename(src: str, dst: str) -> None:
 
 def _derive_chunk_nonce(base_nonce: bytes, idx: int) -> bytes:
     """
-    Derive 12-byte nonce for chunk: base_nonce (8 bytes) + chunk_index (4 bytes).
+    Domain-separated nonce:
+    b"S" || base_nonce (7 bytes) || chunk_index (4 bytes) = 12 bytes
     """
-    if base_nonce is None:
-        raise ValueError("base_nonce required for chunked mode")
-    if len(base_nonce) != 8:
-        raise ValueError("base_nonce must be 8 bytes for chunked mode")
-    return base_nonce + struct.pack(">I", idx)
+    return b"S" + base_nonce + struct.pack(">I", idx)
+
 
 # -------------------------
 # Encryption
@@ -79,7 +77,7 @@ def encrypt_file_streaming(
             data = fin.read()
         
         # Use random 12-byte nonce for single-shot
-        nonce = os.urandom(12)
+        nonce = b"O" + os.urandom(11)
         aesgcm = AESGCM(aes_key)
         ct = aesgcm.encrypt(nonce, data, None)
         
@@ -110,9 +108,9 @@ def encrypt_file_streaming(
     file_size = os.path.getsize(in_path)
     total_chunks = math.ceil(file_size / chunk_size) if chunk_size > 0 else 1
     
-    # Generate 8-byte base nonce for chunked mode
-    # Each chunk will have: nonce = base_nonce (8) + chunk_index (4)
-    base_nonce = os.urandom(8)
+    # Generate 7-byte base nonce for chunked mode
+    # Each chunk will have: nonce = b"S" + base_nonce (7) + chunk_index (4) = 12 bytes
+    base_nonce = os.urandom(7)
 
     tmp_out = _temp_path_for(out_path)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
@@ -232,15 +230,11 @@ def decrypt_file_streaming(
                 fin.seek(0)  # Rewind to read single-shot format
                 single = packer.read_single_shot(fin)
                 ciphertext = single["ciphertext"]
-                stored_nonce = single["header"]["base_nonce"]
+                nonce = single["header"]["base_nonce"]
                 
-                # Reconstruct full 12-byte nonce (single-shot stores 8 bytes)
-                if len(stored_nonce) == 8:
-                    nonce = stored_nonce + b"\x00\x00\x00\x00"
-                elif len(stored_nonce) == 12:
-                    nonce = stored_nonce
-                else:
-                    raise ValueError(f"Invalid nonce length in single-shot: {len(stored_nonce)}")
+                # Validate nonce length
+                if len(nonce) != 12:
+                    raise ValueError("Invalid nonce length")
                 
                 aesgcm = AESGCM(aes_key)
                 try:
